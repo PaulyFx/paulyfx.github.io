@@ -1,10 +1,31 @@
-/* PaulyFx shared styles: loaded by every page. Page-specific styles stay in each page. */
+/* PaulyFx shared styles: loaded by every page. Page-specific styles stay in each page.
+   Palette (color psychology):
+   - Deep navy base      → stability, trust (finance standard)
+   - Teal → blue glow    → growth + calm confidence (PaulyFx signature luminance)
+   - Gold accent         → value / premium, used ONLY for prices and buy actions
+*/
 :root {
-  --primary: #00ffcc;
-  --secondary: #00ccff;
-  --dark: #0a0a0a;
-  --card: #111111;
-  --text: #e0e0e0;
+  --bg: #070b14;
+  --bg-2: #0b1220;
+  --card: #0e1626;
+  --card-2: #121c30;
+  --line: #1c2840;
+  --text: #e7ecf5;
+  --muted: #95a3bb;
+
+  --primary: #2be4c1;
+  --primary-rgb: 43, 228, 193;
+  --secondary: #3a9bff;
+  --secondary-rgb: 58, 155, 255;
+  --gold: #f5b83d;
+  --gold-rgb: 245, 184, 61;
+  --green: #22c55e;
+  --red: #f05252;
+  --grad: linear-gradient(135deg, #2be4c1 0%, #3a9bff 100%);
+  --grad-gold: linear-gradient(135deg, #ffd27a 0%, #f5b83d 55%, #e39a1e 100%);
+
+  /* kept for older page styles */
+  --dark: var(--bg);
   --nav-h: 68px;
 }
 
@@ -12,13 +33,16 @@
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 10px); }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-  background: var(--dark);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
   color: var(--text);
   line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1 { line-height: 1.2; }
+h1 { line-height: 1.15; letter-spacing: -0.02em; }
+h2, h3 { letter-spacing: -0.01em; }
+::selection { background: rgba(var(--primary-rgb), 0.35); color: #fff; }
 
 /* ---------- Navigation ---------- */
 .site-nav {
@@ -30,40 +54,62 @@ h1 { line-height: 1.2; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(10, 10, 10, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid #222;
+  background: rgba(7, 11, 20, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .site-logo {
-  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.45rem;
   font-weight: 800;
-  color: var(--primary);
+  color: var(--text);
   text-decoration: none;
   letter-spacing: -0.5px;
 }
+.site-logo img { width: 30px; height: 30px; filter: drop-shadow(0 0 10px rgba(var(--primary-rgb), 0.45)); }
+.site-logo b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-.site-links { display: flex; align-items: center; gap: 26px; }
+.site-links { display: flex; align-items: center; gap: 24px; }
 
 .site-links a {
-  color: var(--text);
+  color: var(--muted);
   text-decoration: none;
   font-weight: 500;
+  font-size: 0.95rem;
   transition: color 0.25s;
 }
 
 .site-links a:hover,
-.site-links a.active { color: var(--primary); }
+.site-links a.active { color: var(--text); }
+.site-links a.active { text-shadow: 0 0 18px rgba(var(--primary-rgb), 0.6); }
+
+.site-links a.nav-new::after {
+  content: "NEW";
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  vertical-align: 2px;
+  border-radius: 6px;
+  color: #1a1203;
+  background: var(--grad-gold);
+}
 
 .site-links a.nav-cta {
-  padding: 8px 20px;
+  padding: 9px 20px;
   border-radius: 50px;
-  background: #5865F2;
-  color: #fff;
+  background: var(--grad);
+  color: #04131a;
   font-weight: 700;
+  box-shadow: 0 6px 22px rgba(var(--primary-rgb), 0.3);
+  transition: box-shadow 0.25s, transform 0.25s;
 }
-.site-links a.nav-cta:hover { background: #4752c4; color: #fff; }
+.site-links a.nav-cta:hover { color: #04131a; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.45); }
 
 .site-nav .nav-toggle {
   /* reset: some pages style every <button>, keep the menu button independent */
@@ -99,7 +145,7 @@ h1 { line-height: 1.2; }
 .site-nav.open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
 .site-nav.open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .site-nav .nav-toggle { display: block; }
   .site-links {
     position: absolute;
@@ -110,30 +156,59 @@ h1 { line-height: 1.2; }
     align-items: stretch;
     gap: 0;
     padding: 10px 5% 20px;
-    background: #0a0a0a;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    border-bottom: 1px solid #222;
+    background: var(--bg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    border-bottom: 1px solid var(--line);
     display: none;
   }
   .site-nav.open .site-links { display: flex; }
-  .site-links a { padding: 14px 0; border-bottom: 1px solid #1a1a1a; font-size: 1.1rem; }
-  .site-links a.nav-cta { margin-top: 14px; text-align: center; border-bottom: 0; }
+  .site-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.08rem; color: var(--text); }
+  .site-links a.nav-cta { margin-top: 16px; text-align: center; border-bottom: 0; }
 }
+
+/* ---------- Shared building blocks ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: rgba(var(--primary-rgb), 0.08);
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
+}
+.badge.gold { color: var(--gold); background: rgba(var(--gold-rgb), 0.08); border-color: rgba(var(--gold-rgb), 0.35); }
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; animation: pulse 1.8s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: 60px;
   padding: 40px 5% 50px;
-  border-top: 1px solid #222;
+  border-top: 1px solid var(--line);
   text-align: center;
   font-size: 0.9rem;
+  background: var(--bg-2);
 }
 .site-footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-bottom: 20px; }
-.site-footer .footer-links a { color: var(--primary); text-decoration: none; opacity: 0.85; }
-.site-footer .footer-links a:hover { opacity: 1; }
-.site-footer p { opacity: 0.55; max-width: 760px; margin: 0 auto 8px; line-height: 1.6; }
+.site-footer .footer-links a { color: var(--muted); text-decoration: none; }
+.site-footer .footer-links a:hover { color: var(--primary); }
+.site-footer p { color: var(--muted); opacity: 0.75; max-width: 760px; margin: 0 auto 8px; line-height: 1.6; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Subtle frame + glow for content cards on tool pages */
+.container .card, .journal-card, .lesson { border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }

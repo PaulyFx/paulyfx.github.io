@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PaulyFx Pro v7 and PaulyFx IMD v1.1: AI-filtered scalping signals and institutional momentum detection for The Free Chart. Coming soon.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://paulyfx.github.io/indicators.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaulyFx">
+  <meta property="og:title" content="PaulyFx Indicators | Pro v7 &amp; IMD v1.1">
+  <meta property="og:description" content="AI-filtered scalping signals and institutional momentum detection. Coming soon.">
+  <meta property="og:url" content="https://paulyfx.github.io/indicators.html">
+  <meta property="og:image" content="https://paulyfx.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>PaulyFx Indicators | Pro v7 &amp; IMD v1.1</title>
+  <style>
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 5%; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: 700;
+      color: #04131a; background: var(--grad); box-shadow: 0 10px 32px rgba(var(--primary-rgb), 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 18px 46px rgba(var(--primary-rgb), 0.45); }
+    .btn-gold { background: var(--grad-gold); color: #1a1203; box-shadow: 0 10px 34px rgba(var(--gold-rgb), 0.35); }
+    .btn-discord { background: #5865F2; color: #fff; box-shadow: 0 10px 30px rgba(88,101,242,0.4); }
+    .btn-disabled { background: var(--card-2); color: var(--muted); border: 1px dashed var(--line); box-shadow: none; cursor: not-allowed; }
+    .btn-disabled:hover { transform: none; box-shadow: none; }
+
+    .page-hero { position: relative; text-align: center; padding: 90px 5% 60px; overflow: hidden; }
+    .page-hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(700px 380px at 30% 0%, rgba(var(--primary-rgb), 0.15), transparent 65%),
+                  radial-gradient(700px 380px at 75% 20%, rgba(var(--gold-rgb), 0.10), transparent 65%);
+    }
+    .page-hero > * { position: relative; }
+    .page-hero h1 { font-size: 3.6rem; font-weight: 800; margin: 20px 0 16px; }
+    .page-hero p { color: var(--muted); font-size: 1.18rem; max-width: 680px; margin: 0 auto 30px; }
+    .jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .jump a {
+      padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: 600; color: var(--text);
+      border: 1px solid var(--line); background: var(--card); transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .jump a:hover { border-color: var(--primary); box-shadow: 0 0 24px rgba(var(--primary-rgb), 0.2); }
+
+    .product { padding: 70px 0; }
+    .product + .product { border-top: 1px solid var(--line); }
+    .product-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 54px; align-items: start; }
+    .product.alt .product-grid { grid-template-columns: 1fr 1.15fr; }
+    .product.alt .visual { order: 2; }
+    .visual { position: sticky; top: calc(var(--nav-h) + 24px); }
+
+    .frame {
+      border-radius: 20px; padding: 1px;
+      background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.7), rgba(var(--secondary-rgb), 0.2) 45%, rgba(var(--primary-rgb), 0.35));
+      box-shadow: 0 30px 90px rgba(var(--primary-rgb), 0.16);
+    }
+    .product.gold .frame {
+      background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.75), rgba(var(--secondary-rgb), 0.2) 45%, rgba(var(--gold-rgb), 0.35));
+      box-shadow: 0 30px 90px rgba(var(--gold-rgb), 0.14);
+    }
+    .frame canvas { display: block; width: 100%; height: 400px; border-radius: 19px; background: #0a1120; }
+    .caption { color: var(--muted); font-size: 0.85rem; margin-top: 12px; text-align: center; }
+
+    .info .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .info h2 { font-size: 2.6rem; font-weight: 800; line-height: 1.1; margin-bottom: 8px; }
+    .info .tagline { font-size: 1.15rem; font-weight: 600; color: var(--primary); margin-bottom: 16px; }
+    .product.gold .info .tagline { color: var(--gold); }
+    .info > p { color: var(--muted); margin-bottom: 24px; }
+
+    .feat { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; }
+    .feat li { padding-left: 32px; position: relative; }
+    .feat li b { display: block; }
+    .feat li span { color: var(--muted); font-size: 0.95rem; }
+    .feat li::before {
+      content: "✓"; position: absolute; left: 0; top: 3px; width: 21px; height: 21px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; color: #04131a; background: var(--primary);
+      box-shadow: 0 0 14px rgba(var(--primary-rgb), 0.5);
+    }
+    .product.gold .feat li::before { background: var(--gold); color: #1a1203; box-shadow: 0 0 14px rgba(var(--gold-rgb), 0.5); }
+
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 28px; }
+    .specs div { background: var(--card); padding: 14px 18px; }
+    .specs small { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .specs b { font-size: 0.98rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; }
+    .step { background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .step .n {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; margin-bottom: 12px;
+      color: #04131a; background: var(--grad); box-shadow: 0 0 18px rgba(var(--primary-rgb), 0.35);
+    }
+    .product.gold .step .n { background: var(--grad-gold); color: #1a1203; box-shadow: 0 0 18px rgba(var(--gold-rgb), 0.35); }
+    .step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 0.95rem; }
+
+    .faq { max-width: 820px; margin: 30px auto 0; padding: 0 5%; }
+    .faq h2 { text-align: center; font-size: 2.3rem; font-weight: 800; margin-bottom: 30px; }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin-bottom: 12px; transition: border-color 0.3s; }
+    details[open] { border-color: rgba(var(--primary-rgb), 0.45); }
+    summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--primary); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin-top: 10px; }
+
+    .cta-band { max-width: 900px; margin: 70px auto 0; padding: 0 5%; }
+    .cta-box {
+      text-align: center; padding: 56px 30px; border-radius: 26px; border: 1px solid rgba(88,101,242,0.35);
+      background: radial-gradient(500px 240px at 50% 0%, rgba(88,101,242,0.18), transparent 70%), linear-gradient(180deg, var(--card-2), var(--card));
+    }
+    .cta-box h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+    .cta-box p { color: var(--muted); margin: 0 auto 28px; max-width: 560px; }
+    .note { text-align: center; color: var(--muted); font-size: 0.85rem; max-width: 800px; margin: 40px auto 0; padding: 0 5%; }
+
+    @media (max-width: 1000px) {
+      .product-grid, .product.alt .product-grid { grid-template-columns: 1fr; gap: 36px; }
+      .product.alt .visual { order: 0; }
+      .visual { position: static; }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-hero { padding: 60px 5% 40px; }
+      .page-hero h1 { font-size: 2.5rem; }
+      .info h2 { font-size: 2rem; }
+      .frame canvas { height: 290px; }
+      .specs { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+      .faq h2, .cta-box h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" class="site-logo"><img src="assets/favicon.svg" alt=""><span>Pauly<b>Fx</b></span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <div class="site-links">
+      <a href="index.html">Home</a>
+      <a href="indicators.html" class="nav-new">Indicators</a>
+      <a href="index.html#ebook">Blueprint</a>
+      <a href="index.html#tools">Free Tools</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="news.html">Calendar</a>
+      <a href="beginners.html">Beginners</a>
+      <a href="https://discord.gg/J2W76W5tNP" class="nav-cta" target="_blank" rel="noopener noreferrer">Join Discord</a>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <span class="badge gold"><span class="dot"></span> Coming soon</span>
+    <h1>PaulyFx <span class="grad-text">Indicators</span></h1>
+    <p>Two tools, one goal: fewer and better trades. Precision scalping signals with planned exits, and a momentum detector that shows you when the real move starts.</p>
+    <div class="jump">
+      <a href="#pro">PaulyFx Pro v7</a>
+      <a href="#imd">PaulyFx IMD v1.1</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </header>
+
+  <!-- PRO V7 -->
+  <section class="product" id="pro">
+    <div class="wrap">
+      <div class="product-grid">
+        <div class="visual">
+          <div class="frame"><canvas data-showcase="pro" aria-label="Illustrative preview of PaulyFx Pro v7"></canvas></div>
+          <p class="caption">Illustrative preview. Animated demo, not real market data or trading results.</p>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="badge"><span class="dot"></span> Coming soon</span><span class="badge">Version 7</span></div>
+          <h2>PaulyFx Pro v7</h2>
+          <p class="tagline">Precision scalping signals with built-in trade management</p>
+          <p>My flagship signal indicator, refined over seven versions. It shows you where to get in, where you're wrong and where to take profit, before you click buy or sell.</p>
+          <ul class="feat">
+            <li><b>Live buy &amp; sell signals</b><span>Signals print as the candle forms, so you're not late to the move.</span></li>
+            <li><b>AI signal filter</b><span>Weak setups get filtered out, and cancelled signals are marked so you know what to skip.</span></li>
+            <li><b>Automatic TP1 / TP2 / TP3 + Stop Loss</b><span>ATR-based levels adapt to current volatility. Every trade comes with a plan.</span></li>
+            <li><b>Previous + current signal tracking</b><span>See how the last signal played out next to the live one.</span></li>
+          </ul>
+          <div class="specs">
+            <div><small>Platform</small><b>The Free Chart</b></div>
+            <div><small>Best markets</small><b>US30 · NAS100</b></div>
+            <div><small>Best timeframe</small><b>1-minute (scalping)</b></div>
+            <div><small>Price</small><b>Announced at launch</b></div>
+          </div>
+          <div class="actions">
+            <span class="btn btn-disabled" aria-disabled="true">Buy: coming soon</span>
+            <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Get notified on Discord</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Wait for the signal</h3><p>No signal, no trade. Pro v7 keeps you out of random entries.</p></div>
+        <div class="step"><div class="n">2</div><h3>Check the AI filter</h3><p>Only take signals that pass. Cancelled ones are clearly crossed out.</p></div>
+        <div class="step"><div class="n">3</div><h3>Follow the levels</h3><p>Entry, Stop Loss and three take-profit targets are drawn for you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMD V1.1 -->
+  <section class="product alt gold" id="imd">
+    <div class="wrap">
+      <div class="product-grid">
+        <div class="visual">
+          <div class="frame"><canvas data-showcase="imd" aria-label="Illustrative preview of PaulyFx IMD v1.1"></canvas></div>
+          <p class="caption">Illustrative preview. Animated demo, not real market data or trading results.</p>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="badge gold"><span class="dot"></span> Coming soon</span><span class="badge gold">Version 1.1</span></div>
+          <h2>PaulyFx IMD v1.1</h2>
+          <p class="tagline">Institutional Momentum Detector</p>
+          <p>Big moves start when institutions step in. IMD shows you when price breaks out of accumulation with real momentum behind it, and when a trend is strong enough to join.</p>
+          <ul class="feat">
+            <li><b>Breakout signals</b><span>Flags the moment price escapes a consolidation range with momentum.</span></li>
+            <li><b>Continuation signals</b><span>Join strong trends on the pullback instead of chasing the top.</span></li>
+            <li><b>Live momentum dashboard</b><span>Momentum strength, bias and the current signal state at a glance.</span></li>
+            <li><b>Every timeframe</b><span>From 1-minute scalps to higher timeframe swings.</span></li>
+          </ul>
+          <div class="specs">
+            <div><small>Platform</small><b>The Free Chart</b></div>
+            <div><small>Built for</small><b>US30 · NAS100 · S&amp;P 500 · Gold</b></div>
+            <div><small>Best session</small><b>New York open</b></div>
+            <div><small>Price</small><b>Announced at launch</b></div>
+          </div>
+          <div class="actions">
+            <span class="btn btn-disabled" aria-disabled="true">Buy: coming soon</span>
+            <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Get notified on Discord</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Spot the range</h3><p>IMD highlights where price is building energy before the move.</p></div>
+        <div class="step"><div class="n">2</div><h3>Catch the breakout</h3><p>A breakout signal fires when momentum confirms the escape.</p></div>
+        <div class="step"><div class="n">3</div><h3>Ride the continuation</h3><p>Continuation signals let you add or enter as the trend keeps going.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>When do the indicators launch?</summary><p>Soon. The launch date and pricing will be announced in the PaulyFx Discord first. Join to get notified.</p></details>
+    <details><summary>Which platform do they run on?</summary><p>Both indicators are built for The Free Chart. Setup instructions will come with your purchase.</p></details>
+    <details><summary>Do I need experience to use them?</summary><p>They're simple to read, but they're tools, not a replacement for a plan. Pair them with the free course, the risk calculator and the 1 Trade a Day Blueprint.</p></details>
+    <details><summary>Will they guarantee profits?</summary><p>No. No indicator can. Signals help you find and manage trades, but you are always responsible for your risk. Never trade money you can't afford to lose.</p></details>
+  </section>
+
+  <div class="cta-band">
+    <div class="cta-box">
+      <h2>Be first in line</h2>
+      <p>Indicator launch news, early access and setup walkthroughs go to the Discord community first.</p>
+      <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Join Free Discord</a>
+    </div>
+  </div>
+
+  <p class="note">Educational tools only. Not financial advice. Indicator previews are illustrative animations and do not represent real trades or results. Trading involves a high risk of loss.</p>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="indicators.html">Indicators</a>
+      <a href="index.html#ebook">Blueprint</a>
+      <a href="mindset-checker.html">Mindset Checker</a>
+      <a href="risk-calculator.html">Risk Calculator</a>
+      <a href="daily-trading-planner.html">Daily Planner</a>
+      <a href="journal-template.html">Journal</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="news.html">Economic Calendar</a>
+      <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
+    <p>Educational content only. Not financial advice. Trading involves a high risk of loss.</p>
+    <p>© 2026 PaulyFx. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/site.js"></script>
+
+  <script src="assets/showcase.js"></script>
+</body>
+</html>
