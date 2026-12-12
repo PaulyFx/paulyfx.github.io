@@ -3,70 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PaulyFx | Trade with Clarity & Control</title>
+  <meta name="description" content="Free trading tools, lessons and mindset training from PaulyFx. Risk calculator, journal, daily planner and the 1 Trade a Day Blueprint.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://paulyfx.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaulyFx">
+  <meta property="og:title" content="PaulyFx | Trade with Clarity & Control">
+  <meta property="og:description" content="Free trading tools, lessons and mindset training from PaulyFx. Risk calculator, journal, daily planner and the 1 Trade a Day Blueprint.">
+  <meta property="og:url" content="https://paulyfx.github.io/">
+  <meta property="og:image" content="https://paulyfx.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>PaulyFx | Trade with Clarity &amp; Control</title>
   
   <style>
-    :root {
-        --primary: #00ffcc;
-        --secondary: #00ccff;
-        --dark: #0a0a0a;
-        --card: #111111;
-        --text: #e0e0e0;
-    }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    body {
-        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        background: var(--dark);
-        color: var(--text);
-        line-height: 1.7;
-    }
 
     /* Navigation */
-    nav {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        background: rgba(10, 10, 10, 0.95);
-        backdrop-filter: blur(10px);
-        z-index: 1000;
-        padding: 18px 5%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #222;
-    }
 
-    .logo {
-        font-size: 1.65rem;
-        font-weight: 800;
-        color: var(--primary);
-        letter-spacing: -0.5px;
-    }
 
-    .nav-links a {
-        color: var(--text);
-        text-decoration: none;
-        margin-left: 30px;
-        font-weight: 500;
-        transition: color 0.3s;
-    }
 
-    .nav-links a:hover {
-        color: var(--primary);
-    }
 
     /* Hero - teljes szélesség */
     .hero {
-        min-height: 100vh;
+        min-height: calc(100vh - var(--nav-h));
         display: flex;
         align-items: center;
         justify-content: center;
         text-align: center;
         position: relative;
         background: radial-gradient(circle at 50% 30%, rgba(0, 255, 204, 0.13), transparent 70%);
-        padding-top: 90px;
+        padding: 60px 5%;
     }
 
     .hero h1 {
@@ -233,29 +202,40 @@
         width: 100%;
     }
 
-    footer {
-        padding: 40px 5% 50px;
-        text-align: center;
-        opacity: 0.6;
-        font-size: 0.95rem;
-    }
+
+    .hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .hero-buttons .btn-secondary { margin-left: 0; }
 
     @media (max-width: 768px) {
-        .hero h1 { font-size: 3.4rem; }
-        h2 { font-size: 2.5rem; }
+        .hero h1 { font-size: 3rem; }
+        .hero p { font-size: 1.2rem; }
+        h2 { font-size: 2.2rem; margin-bottom: 45px; }
+        section { padding: 80px 5%; }
+        .hero-buttons { flex-direction: column; align-items: center; }
+        .hero-buttons .btn { width: 100%; max-width: 340px; text-align: center; }
+        .ebook-box { padding: 45px 24px; }
+    }
+
+    @media (max-width: 420px) {
+        .hero h1 { font-size: 2.5rem; }
+        .btn { padding: 16px 28px; }
     }
   </style>
 </head>
 <body>
 
   <!-- NAVIGATION -->
-  <nav>
-    <div class="logo">PaulyFx</div>
-    <div class="nav-links">
-      <a href="#learn">What You'll Learn</a>
-      <a href="#tools">Free Resources</a>
-      <a href="beginners.html">For Beginners</a>
-      <a href="#community">Join Community</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" class="site-logo">PaulyFx</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <div class="site-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Free Tools</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="beginners.html">Beginners</a>
+      <a href="news.html">Economic Calendar</a>
+      <a href="https://whop.com/paulyfxtrades/the-1-trade-a-day-blueprint-30/" target="_blank" rel="noopener noreferrer">Blueprint</a>
+      <a href="https://discord.gg/J2W76W5tNP" class="nav-cta" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </div>
   </nav>
 
@@ -266,14 +246,14 @@
       <p>Master your mindset. Control your emotions.<br>
          Stop overtrading. Start trading with clarity and precision.</p>
       
-      <div>
+      <div class="hero-buttons">
         <a href="#ebook" class="btn">Get My Trading Blueprint</a>
-        <a href="#community" class="btn btn-secondary">Join Free Discord</a>
+        <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Join Free Discord</a>
       </div>
     </div>
   </section>
 
-  <!-- FREE RESOURCES - 5 kártya -->
+  <!-- FREE RESOURCES -->
   <section id="tools">
     <h2>Free Resources</h2>
     <div class="tools-grid">
@@ -316,10 +296,19 @@
 
       <div class="tool-card">
         <div style="font-size: 3.8rem; margin-bottom: 20px;">📚</div>
-        <h3>Free Trading Basics Lessions</h3>
+        <h3>Free Trading Basics Lessons</h3>
         <p>Learn the fundamentals: candlesticks, market structure, FVG, and more.</p>
         <a href="free-course.html" class="btn" style="margin-top: 25px; padding: 14px 35px; font-size: 1.05rem;">
           Start Free Course
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div style="font-size: 3.8rem; margin-bottom: 20px;">📅</div>
+        <h3>Economic Calendar</h3>
+        <p>See today's high-impact news before you trade: CPI, NFP, rate decisions and more.</p>
+        <a href="news.html" class="btn" style="margin-top: 25px; padding: 14px 35px; font-size: 1.05rem;">
+          Open Calendar
         </a>
       </div>
 
@@ -430,10 +419,22 @@
     </p>
   </div>
 
-  <footer style="padding: 40px 5% 60px; text-align: center; opacity: 0.6; font-size: 0.95rem;">
-    © 2026 PaulyFx. All rights reserved.<br>
-    Serious traders only. No hype. Just results.
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="mindset-checker.html">Mindset Checker</a>
+      <a href="journal-template.html">Journal</a>
+      <a href="risk-calculator.html">Risk Calculator</a>
+      <a href="daily-trading-planner.html">Daily Planner</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="news.html">Economic Calendar</a>
+      <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
+    <p>Educational content only. Not financial advice. Trading involves a high risk of loss.</p>
+    <p>© 2026 PaulyFx. All rights reserved.</p>
   </footer>
+
+  <script src="assets/site.js"></script>
 
 </body>
 </html>

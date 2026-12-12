@@ -3,41 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Risk Calculator - PaulyFx</title>
+  <meta name="description" content="Free position size calculator. Enter balance, risk % and stop loss to get your safe lot size instantly.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://paulyfx.github.io/risk-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaulyFx">
+  <meta property="og:title" content="Risk Calculator | PaulyFx">
+  <meta property="og:description" content="Free position size calculator. Enter balance, risk % and stop loss to get your safe lot size instantly.">
+  <meta property="og:url" content="https://paulyfx.github.io/risk-calculator.html">
+  <meta property="og:image" content="https://paulyfx.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>Risk Calculator | PaulyFx</title>
   <style>
-    :root {
-        --primary: #00ffcc;
-        --dark: #0a0a0a;
-        --card: #111111;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-        font-family: 'Segoe UI', system-ui, sans-serif;
-        background: var(--dark);
-        color: #e0e0e0;
-        line-height: 1.6;
-    }
-    nav {
-        position: fixed;
-        top: 0; width: 100%;
-        background: rgba(10,10,10,0.95);
-        backdrop-filter: blur(10px);
-        padding: 18px 5%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #222;
-        z-index: 1000;
-    }
-    .logo { 
-        font-size: 1.65rem; 
-        font-weight: 800; 
-        color: var(--primary); 
-    }
 
     .container {
         max-width: 700px;
-        margin: 100px auto 50px;
+        margin: 50px auto 30px;
         padding: 0 20px;
     }
     h1 {
@@ -101,8 +84,18 @@
 </head>
 <body>
 
-  <nav>
-    <div class="logo">PaulyFx</div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" class="site-logo">PaulyFx</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <div class="site-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Free Tools</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="beginners.html">Beginners</a>
+      <a href="news.html">Economic Calendar</a>
+      <a href="https://whop.com/paulyfxtrades/the-1-trade-a-day-blueprint-30/" target="_blank" rel="noopener noreferrer">Blueprint</a>
+      <a href="https://discord.gg/J2W76W5tNP" class="nav-cta" target="_blank" rel="noopener noreferrer">Join Discord</a>
+    </div>
   </nav>
 
   <div class="container">
@@ -161,5 +154,22 @@
       `;
     }
   </script>
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="mindset-checker.html">Mindset Checker</a>
+      <a href="journal-template.html">Journal</a>
+      <a href="risk-calculator.html">Risk Calculator</a>
+      <a href="daily-trading-planner.html">Daily Planner</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="news.html">Economic Calendar</a>
+      <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
+    <p>Educational content only. Not financial advice. Trading involves a high risk of loss.</p>
+    <p>© 2026 PaulyFx. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/site.js"></script>
+
 </body>
 </html>

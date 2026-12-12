@@ -1,100 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Trading News | PaulyFx</title>
-
-<style>
-body {
-  margin:0;
-  font-family: Arial;
-  background:#0a0a0a;
-  color:#e0e0e0;
-}
-
-.nav {
-  padding:20px;
-  display:flex;
-  justify-content:space-between;
-  background:#0a0a0a;
-  border-bottom:1px solid #222;
-}
-
-.logo { color:#00ffcc; font-weight:800; }
-
-.container {
-  max-width:900px;
-  margin:auto;
-  padding:60px 20px;
-}
-
-.news-card {
-  background:#111;
-  padding:20px;
-  border-radius:15px;
-  margin-bottom:20px;
-  border:1px solid rgba(0,255,204,0.1);
-  transition:0.3s;
-}
-
-.news-card:hover {
-  transform:translateY(-5px);
-  box-shadow:0 15px 40px rgba(0,255,204,0.2);
-}
-
-.time { font-size:0.9rem; opacity:0.7; }
-.high { border-left:5px solid red; }
-.medium { border-left:5px solid orange; }
-.low { border-left:5px solid #00ffcc; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live economic calendar with high and medium impact news for the major currencies.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://paulyfx.github.io/news.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaulyFx">
+  <meta property="og:title" content="Economic Calendar | PaulyFx">
+  <meta property="og:description" content="Live economic calendar with high and medium impact news for the major currencies.">
+  <meta property="og:url" content="https://paulyfx.github.io/news.html">
+  <meta property="og:image" content="https://paulyfx.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>Economic Calendar | PaulyFx</title>
+  <style>
+    .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+    h1 { text-align: center; font-size: 2.8rem; color: var(--primary); margin-bottom: 15px; line-height: 1.2; }
+    .subtitle { text-align: center; opacity: 0.8; margin-bottom: 40px; }
+    .calendar-box {
+      background: var(--card);
+      border: 1px solid rgba(0, 255, 204, 0.15);
+      border-radius: 20px;
+      padding: 15px;
+      min-height: 640px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: center; margin: 25px 0 0; opacity: 0.8; font-size: 0.95rem; }
+    .tip {
+      margin-top: 35px;
+      background: var(--card);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px 26px;
+    }
+    .tip h3 { color: var(--primary); margin-bottom: 8px; }
+    @media (max-width: 600px) { h1 { font-size: 2.1rem; } .calendar-box { padding: 6px; } }
+  </style>
 </head>
-
 <body>
 
-<div class="nav">
-  <div class="logo">PaulyFx</div>
-  <a href="index.html" style="color:#00ffcc;">Home</a>
-</div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" class="site-logo">PaulyFx</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <div class="site-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Free Tools</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="beginners.html">Beginners</a>
+      <a href="news.html">Economic Calendar</a>
+      <a href="https://whop.com/paulyfxtrades/the-1-trade-a-day-blueprint-30/" target="_blank" rel="noopener noreferrer">Blueprint</a>
+      <a href="https://discord.gg/J2W76W5tNP" class="nav-cta" target="_blank" rel="noopener noreferrer">Join Discord</a>
+    </div>
+  </nav>
 
-<div class="container">
-<h1>Live Economic News</h1>
-<div id="news"></div>
-</div>
+  <div class="container">
+    <h1>Economic Calendar</h1>
+    <p class="subtitle">High and medium impact events for the major currencies, shown in your local time</p>
 
-<script>
-const apiKey = "TVce9j4a3qQLopXfETuSsjLnIzAyClHI";
+    <div class="calendar-box">
+      <!-- TradingView Economic Calendar widget (free, no API key) -->
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+        {
+          "colorTheme": "dark",
+          "isTransparent": true,
+          "width": "100%",
+          "height": "620",
+          "locale": "en",
+          "importanceFilter": "0,1",
+          "countryFilter": "us,eu,gb,jp,ch,au,ca,nz,cn,de"
+        }
+        </script>
+      </div>
+    </div>
 
-fetch(`https://financialmodelingprep.com/api/v3/economic_calendar?apikey=${apiKey}`)
-  .then(res => res.json())
-  .then(data => {
-    const container = document.getElementById("news");
+    <div class="tip">
+      <h3>How I use this</h3>
+      <p>Check the calendar before every session. Avoid opening new trades a few minutes before and after
+        high-impact releases like CPI, NFP and interest rate decisions. Spreads widen and price can spike both ways.</p>
+    </div>
+  </div>
 
-    data.slice(0, 15).forEach(item => {
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="mindset-checker.html">Mindset Checker</a>
+      <a href="journal-template.html">Journal</a>
+      <a href="risk-calculator.html">Risk Calculator</a>
+      <a href="daily-trading-planner.html">Daily Planner</a>
+      <a href="free-course.html">Free Course</a>
+      <a href="news.html">Economic Calendar</a>
+      <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
+    <p>Educational content only. Not financial advice. Trading involves a high risk of loss.</p>
+    <p>© 2026 PaulyFx. All rights reserved.</p>
+  </footer>
 
-      let impact = "low";
-      if(item.event.includes("Non") || item.event.includes("CPI") || item.event.includes("Rate")){
-        impact = "high";
-      } else if(item.event.includes("PMI")){
-        impact = "medium";
-      }
-
-      const card = document.createElement("div");
-      card.className = `news-card ${impact}`;
-
-      card.innerHTML = `
-        <div class="time">${item.date}</div>
-        <h3>${item.country} - ${item.event}</h3>
-        <p>Actual: ${item.actual || "-"} | Forecast: ${item.estimate || "-"} | Previous: ${item.previous || "-"}</p>
-      `;
-
-      container.appendChild(card);
-    });
-  })
-  .catch(err => {
-    document.getElementById("news").innerHTML = "Error loading data...";
-  });
-</script>
+  <script src="assets/site.js"></script>
 
 </body>
 </html>
