@@ -122,6 +122,91 @@
     .ind-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
     .ind-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 34px; }
 
+    /* ---------- TopSetups showcase ---------- */
+    #topsetups { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%); }
+    #topsetups::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(700px 420px at 80% 30%, rgba(var(--primary-rgb), 0.13), transparent 60%),
+                  radial-gradient(600px 400px at 10% 80%, rgba(var(--secondary-rgb), 0.12), transparent 60%);
+    }
+    .ts-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+    .ts-copy h2 { font-size: 2.9rem; font-weight: 800; line-height: 1.1; margin: 18px 0 16px; }
+    .ts-copy .lead { color: var(--muted); font-size: 1.12rem; margin-bottom: 24px; }
+    .ts-tagline { font-weight: 700; color: var(--text); margin-bottom: 22px; font-size: 1.05rem; }
+    .ts-tagline span { color: var(--primary); }
+    .ts-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+    .ts-feat { background: rgba(14,22,38,0.7); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; transition: border-color .3s, box-shadow .3s, transform .3s; }
+    .ts-feat:hover { border-color: rgba(var(--primary-rgb), .5); box-shadow: 0 12px 30px rgba(var(--primary-rgb), .12); transform: translateY(-3px); }
+    .ts-feat b { display: block; font-size: 0.98rem; margin-bottom: 2px; }
+    .ts-feat span { color: var(--muted); font-size: 0.88rem; line-height: 1.5; display: block; }
+    .ts-feat .pro { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 5px; font-size: .62rem; font-weight: 800; color: #1a1203; background: var(--grad-gold); vertical-align: 2px; }
+    .ts-markets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .ts-markets span { font-size: .82rem; font-weight: 600; padding: 5px 12px; border-radius: 50px; background: rgba(var(--secondary-rgb), .08); border: 1px solid rgba(var(--secondary-rgb), .3); color: #9cc9ff; }
+    .ts-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .ts-cta .btn { padding: 18px 38px; font-size: 1.1rem; animation: ctaGlow 2.6s ease-in-out infinite; }
+    @keyframes ctaGlow { 0%,100% { box-shadow: 0 10px 32px rgba(var(--primary-rgb), .32); } 50% { box-shadow: 0 10px 50px rgba(var(--primary-rgb), .65), 0 0 0 6px rgba(var(--primary-rgb), .08); } }
+    .ts-cta small { color: var(--muted); font-size: .9rem; }
+    .fomo { margin-top: 22px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(var(--gold-rgb), .06); border: 1px solid rgba(var(--gold-rgb), .3); }
+    .fomo b { color: var(--gold); }
+    .fomo p { color: var(--text); font-size: .95rem; line-height: 1.55; }
+
+    /* app window mock */
+    .ts-app { position: relative; min-width: 0; border-radius: 18px; padding: 1px; background: linear-gradient(135deg, rgba(var(--primary-rgb), .75), rgba(var(--secondary-rgb), .25) 45%, rgba(var(--primary-rgb), .4)); box-shadow: 0 40px 100px rgba(var(--primary-rgb), .18); animation: floaty 8s ease-in-out infinite; }
+    .ts-win { border-radius: 17px; overflow: hidden; min-width: 0; background: #060a0f; }
+    .ts-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #0b1220; border-bottom: 1px solid var(--line); }
+    .ts-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a3550; }
+    .ts-bar i:nth-child(1) { background: #f05252; } .ts-bar i:nth-child(2) { background: #f5b83d; } .ts-bar i:nth-child(3) { background: #22c55e; }
+    .ts-url { margin-left: 10px; flex: 1; font-size: .8rem; color: var(--muted); background: #070b14; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+    .ts-url b { color: var(--primary); font-weight: 600; }
+    .ts-tabs { display: flex; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .ts-tabs span { font-size: .78rem; font-weight: 600; color: var(--muted); padding: 7px 12px; border-radius: 8px 8px 0 0; white-space: nowrap; }
+    .ts-tabs span.on { color: var(--primary); background: rgba(var(--primary-rgb), .08); box-shadow: inset 0 -2px 0 var(--primary); }
+    .ts-ticker { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--line); background: #08101c; font-size: .74rem; color: var(--muted); padding: 6px 0; }
+    .ts-ticker div { display: inline-block; padding-left: 100%; animation: tick 28s linear infinite; }
+    .ts-ticker b { color: var(--gold); margin: 0 6px 0 22px; }
+    @keyframes tick { to { transform: translateX(-100%); } }
+    .ts-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; padding: 12px; height: 380px; }
+    .ts-feed { display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+    .ts-card { background: #0d1524; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; animation: slideIn .6s ease both; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+    .ts-card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .ts-card .sym { font-weight: 800; font-size: .92rem; }
+    .ts-card .dir { font-size: .68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-left: 6px; }
+    .dir.long { color: #04131a; background: var(--green); } .dir.short { color: #fff; background: var(--red); }
+    .ts-card .who { font-size: .72rem; color: var(--muted); }
+    .ts-card .lv { display: flex; gap: 10px; font-size: .72rem; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+    .ts-card .lv b { color: var(--text); font-weight: 600; }
+    .ts-card .th { font-size: .76rem; color: #c3cde0; line-height: 1.45; margin-bottom: 7px; }
+    .ts-card .ft { display: flex; justify-content: space-between; align-items: center; }
+    .ts-card .tags span { font-size: .64rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; margin-right: 4px; color: var(--gold); background: rgba(var(--gold-rgb), .1); }
+    .ts-card .votes { font-size: .74rem; font-weight: 700; color: var(--primary); }
+    .ts-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .ts-panel { background: #0d1524; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .ts-panel h4 { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .ts-panel h4 em { font-style: normal; color: var(--green); font-size: .66rem; display: inline-flex; align-items: center; gap: 5px; }
+    .ts-panel h4 em::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; animation: pulse 1.6s infinite; }
+    .ts-chat { display: flex; flex-direction: column; gap: 7px; height: 150px; overflow: hidden; justify-content: flex-end; }
+    .ts-msg { font-size: .74rem; line-height: 1.4; color: #c3cde0; animation: slideIn .5s ease both; }
+    .ts-msg b { color: var(--primary); margin-right: 5px; }
+    .ts-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+    .ts-stats div { text-align: center; background: #0a1120; border-radius: 8px; padding: 6px 2px; }
+    .ts-stats b { display: block; font-size: .9rem; color: var(--text); }
+    .ts-stats span { font-size: .62rem; color: var(--muted); }
+    .ts-eq { width: 100%; height: 58px; display: block; }
+    .ts-eq path.line { fill: none; stroke: var(--primary); stroke-width: 2; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 3s ease forwards infinite alternate; filter: drop-shadow(0 0 6px rgba(43,228,193,.6)); }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .ts-preview { position: absolute; right: 14px; bottom: -28px; font-size: .75rem; color: var(--muted); }
+
+    @media (max-width: 1000px) { .ts-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) {
+      .ts-copy h2 { font-size: 2.1rem; }
+      .ts-feats { grid-template-columns: 1fr; }
+      .ts-body { grid-template-columns: minmax(0, 1fr); height: auto; }
+      .ts-feed { height: 300px; }
+      .ts-side .ts-panel:last-child { display: none; }
+      .ts-cta .btn { width: 100%; }
+    }
+
     /* ---------- Tools ---------- */
     .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .tool { display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; color: inherit; }
@@ -220,6 +305,7 @@
       <a href="index.html">Home</a>
       <a href="indicators.html" class="nav-new">Indicators</a>
       <a href="index.html#ebook">Blueprint</a>
+      <a href="https://top-setups.com" class="nav-ts" target="_blank" rel="noopener noreferrer">TopSetups ↗</a>
       <a href="index.html#tools">Free Tools</a>
       <a href="free-course.html">Free Course</a>
       <a href="news.html">Calendar</a>
@@ -306,6 +392,70 @@
         </article>
       </div>
       <p class="ind-note">Previews are illustrative animations, not real trading results. Launch date &amp; pricing will be announced in the Flow State Traders Discord first.</p>
+    </div>
+  </section>
+
+  <!-- TOPSETUPS -->
+  <section id="topsetups">
+    <div class="wrap ts-grid">
+      <div class="ts-copy reveal">
+        <span class="badge"><span class="dot"></span> Live now · top-setups.com</span>
+        <h2>Stop trading alone.<br>Join <span class="grad-text">TopSetups</span>.</h2>
+        <p class="ts-tagline">Share the trade. <span>Defend the thesis.</span></p>
+        <p class="lead">TopSetups is the trading community I built for traders all over the world. Post your setups, get honest feedback,
+          journal every trade and follow the news that moves the markets, all in one place.</p>
+
+        <div class="ts-feats">
+          <div class="ts-feat"><b>📈 Setups board</b><span>Post ideas with entry, stop, target, thesis and chart. The community votes and comments.</span></div>
+          <div class="ts-feat"><b>💬 Live Chat Wall</b><span>Multiple channels to talk markets with traders in every time zone.</span></div>
+          <div class="ts-feat"><b>📓 Trade Journal</b><span>Log trades with charts, then track your equity curve, win rate and R stats.</span></div>
+          <div class="ts-feat"><b>🌍 Global News &amp; Calendar <span class="pro">PRO</span></b><span>Impact-rated market headlines and the economic calendar, refreshed every 15 minutes.</span></div>
+        </div>
+
+        <div class="ts-markets">
+          <span>Forex</span><span>Indices</span><span>Gold &amp; Commodities</span><span>Crypto</span><span>Futures</span><span>Stocks</span>
+        </div>
+
+        <div class="ts-cta">
+          <a href="https://top-setups.com" target="_blank" rel="noopener noreferrer" class="btn">Join TopSetups Free →</a>
+          <small>Free plan · No card needed · Upgrade to Pro anytime</small>
+        </div>
+
+        <div class="fomo">
+          <span style="font-size:1.3rem">🔥</span>
+          <p><b>Early days = best seat in the room.</b> The traders who join first build the reputation, set the tone and get seen.
+            Every setup you don't share is feedback you never get. Claim your username before someone else does.</p>
+        </div>
+      </div>
+
+      <div class="ts-visual reveal">
+        <div class="ts-app">
+          <div class="ts-win">
+            <div class="ts-bar"><i></i><i></i><i></i><div class="ts-url">🔒 <b>top-setups.com</b></div></div>
+            <div class="ts-tabs"><span class="on">Setups</span><span>Chat Wall</span><span>Journal</span><span>News</span><span>Plans</span></div>
+            <div class="ts-ticker"><div><b>HIGH</b>US CPI release ahead, volatility expected <b>MED</b>ECB speakers on the wire <b>HIGH</b>NFP Friday, USD pairs in focus <b>MED</b>Gold holds near key level <b>LOW</b>Asian session quiet, ranges intact</div></div>
+            <div class="ts-body">
+              <div class="ts-feed" id="tsFeed"></div>
+              <div class="ts-side">
+                <div class="ts-panel">
+                  <h4>Chat Wall <em>live</em></h4>
+                  <div class="ts-chat" id="tsChat"></div>
+                </div>
+                <div class="ts-panel">
+                  <h4>My Journal</h4>
+                  <div class="ts-stats"><div><b>58%</b><span>Win rate</span></div><div><b>+2.1R</b><span>Avg win</span></div><div><b>24</b><span>Trades</span></div></div>
+                  <svg class="ts-eq" viewBox="0 0 200 58" preserveAspectRatio="none">
+                    <defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(43,228,193,.35)"/><stop offset="1" stop-color="rgba(43,228,193,0)"/></linearGradient></defs>
+                    <path d="M0 50 L15 46 L30 48 L45 40 L60 42 L75 34 L90 36 L105 28 L120 31 L135 22 L150 24 L165 15 L180 17 L200 8 L200 58 L0 58Z" fill="url(#eqg)"/>
+                    <path class="line" d="M0 50 L15 46 L30 48 L45 40 L60 42 L75 34 L90 36 L105 28 L120 31 L135 22 L150 24 L165 15 L180 17 L200 8"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ts-preview">Preview with example content</p>
+      </div>
     </div>
   </section>
 
@@ -400,6 +550,7 @@
       <a href="index.html">Home</a>
       <a href="indicators.html">Indicators</a>
       <a href="index.html#ebook">Blueprint</a>
+      <a href="https://top-setups.com" target="_blank" rel="noopener noreferrer">TopSetups</a>
       <a href="mindset-checker.html">Mindset Checker</a>
       <a href="risk-calculator.html">Risk Calculator</a>
       <a href="daily-trading-planner.html">Daily Planner</a>
@@ -415,6 +566,52 @@
   <script src="assets/site.js"></script>
 
   <script src="assets/showcase.js"></script>
+
+  <script>
+    // TopSetups preview: cycles example setups and chat messages (demo content only)
+    (function () {
+      var feed = document.getElementById('tsFeed'), chat = document.getElementById('tsChat');
+      if (!feed) return;
+      var setups = [
+        ['NAS100','long','@flowtrader','21,480','21,410','21,650','1:2.4','Liquidity sweep below Asia low, displacement + FVG retest at NY open.',['SMC','FVG'],47],
+        ['XAUUSD','short','@goldsniper','2,668','2,676','2,640','1:3.5','Rejection from daily supply, bearish BOS on 15m. Targeting the equal lows.',['Supply','BOS'],38],
+        ['EURUSD','long','@pipqueen','1.0512','1.0490','1.0570','1:2.6','Higher low on H1 after CPI, bullish engulfing at London open demand.',['Price action'],29],
+        ['BTCUSD','long','@cryptocal','97,200','95,900','101,000','1:2.9','Range reclaim with volume. Funding reset, looking for continuation.',['Breakout','Volume'],52],
+        ['US30','short','@nyopen','44,120','44,260','43,780','1:2.4','Double top into premium, SMT divergence with NAS. Fading the open.',['ICT','SMT'],33]
+      ];
+      var msgs = [
+        ['@pipqueen','Who else is watching gold into CPI? 👀'],['@flowtrader','NAS swept Asia low, waiting for my FVG'],
+        ['@goldsniper','Posted my XAU short, roast the thesis 😅'],['@nyopen','Patience pays. No setup = no trade'],
+        ['@cryptocal','BTC reclaiming the range, nice volume'],['@tokyo_fx','Morning from Tokyo! JPY pairs quiet so far'],
+        ['@londonlad','London open fireworks on GBP 🔥'],['@flowtrader','+2R on NAS, logged it in my journal ✅']
+      ];
+      var si = 0, mi = 0;
+      function card(d) {
+        var el = document.createElement('div'); el.className = 'ts-card';
+        el.innerHTML = '<div class="top"><div><span class="sym">' + d[0] + '</span><span class="dir ' + d[1] + '">' + d[1].toUpperCase() + '</span></div><span class="who">' + d[2] + '</span></div>' +
+          '<div class="lv"><span>Entry <b>' + d[3] + '</b></span><span>SL <b>' + d[4] + '</b></span><span>TP <b>' + d[5] + '</b></span><span>R:R <b>' + d[6] + '</b></span></div>' +
+          '<div class="th">' + d[7] + '</div>' +
+          '<div class="ft"><div class="tags">' + d[8].map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div><span class="votes">▲ ' + d[9] + '</span></div>';
+        return el;
+      }
+      function addSetup() {
+        feed.insertBefore(card(setups[si % setups.length]), feed.firstChild); si++;
+        while (feed.children.length > 4) feed.removeChild(feed.lastChild);
+      }
+      function addMsg() {
+        var m = msgs[mi % msgs.length], el = document.createElement('div'); el.className = 'ts-msg';
+        el.innerHTML = '<b>' + m[0] + '</b>' + m[1]; chat.appendChild(el); mi++;
+        while (chat.children.length > 6) chat.removeChild(chat.firstChild);
+      }
+      for (var i = 0; i < 3; i++) addSetup();
+      for (var j = 0; j < 4; j++) addMsg();
+      // votes tick up on the newest card
+      setInterval(function () { var v = feed.querySelector('.votes'); if (v) v.textContent = '▲ ' + (parseInt(v.textContent.replace(/\D/g, '')) + 1); }, 1700);
+      if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        setInterval(addSetup, 4500); setInterval(addMsg, 2300);
+      }
+    })();
+  </script>
   <script>
     // Fade sections in as they scroll into view
     (function () {

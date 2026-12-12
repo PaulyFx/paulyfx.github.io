@@ -87,6 +87,9 @@ h2, h3 { letter-spacing: -0.01em; }
 .site-links a.active { color: var(--text); }
 .site-links a.active { text-shadow: 0 0 18px rgba(var(--primary-rgb), 0.6); }
 
+.site-links a.nav-ts { color: var(--primary); }
+.site-links a.nav-ts:hover { text-shadow: 0 0 16px rgba(var(--primary-rgb), 0.7); }
+
 .site-links a.nav-new::after {
   content: "NEW";
   margin-left: 6px;
@@ -145,7 +148,7 @@ h2, h3 { letter-spacing: -0.01em; }
 .site-nav.open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
 .site-nav.open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
 
-@media (max-width: 980px) {
+@media (max-width: 1140px) {
   .site-nav .nav-toggle { display: block; }
   .site-links {
     position: absolute;
