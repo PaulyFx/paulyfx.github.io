@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PaulyFx Pro v7 and PaulyFx IMD v1.1: AI-filtered scalping signals and institutional momentum detection for TradingView and The Free Chart. Coming soon.">
+  <meta name="description" content="PaulyFx Pro v7 and PaulyFx IMD v1.1: AI-filtered scalping signals and institutional momentum detection Available now on The Free Chart with a 1-hour free trial.">
   <meta name="theme-color" content="#070b14">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://paulyfx.github.io/indicators.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PaulyFx">
   <meta property="og:title" content="PaulyFx Indicators | Pro v7 &amp; IMD v1.1">
-  <meta property="og:description" content="AI-filtered scalping signals and institutional momentum detection. Coming soon.">
+  <meta property="og:description" content="AI-filtered scalping signals and institutional momentum detection. 1-hour free trial on The Free Chart.">
   <meta property="og:url" content="https://paulyfx.github.io/indicators.html">
   <meta property="og:image" content="https://paulyfx.github.io/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -32,6 +32,21 @@
     .btn-discord { background: #5865F2; color: #fff; box-shadow: 0 10px 30px rgba(88,101,242,0.4); }
     .btn-disabled { background: var(--card-2); color: var(--muted); border: 1px dashed var(--line); box-shadow: none; cursor: not-allowed; }
     .btn-disabled:hover { transform: none; box-shadow: none; }
+    /* how-to-get box */
+    .get-box { margin-top: 18px; padding: 18px 20px; border-radius: 16px; background: rgba(var(--primary-rgb), .05); border: 1px solid rgba(var(--primary-rgb), .3); }
+    .get-box.gold { background: rgba(var(--gold-rgb), .05); border-color: rgba(var(--gold-rgb), .35); }
+    .get-head b { display: block; margin-bottom: 2px; }
+    .get-head span { color: var(--muted); font-size: .9rem; }
+    .get-box ol { margin: 12px 0 0 20px; display: grid; gap: 8px; font-size: .95rem; }
+    .get-box ol a { color: var(--primary); }
+    .get-box.gold ol a { color: var(--gold); }
+    .copy-name { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; vertical-align: middle; }
+    .copy-name code { font-family: inherit; font-weight: 700; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; }
+    .copy-btn { cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(var(--primary-rgb), .5); background: transparent; color: var(--primary); transition: background .2s, color .2s; }
+    .copy-btn:hover, .copy-btn.done { background: var(--primary); color: #04131a; }
+    .trial-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 18px; }
+    .trial-chips span { font-size: .8rem; font-weight: 700; padding: 5px 12px; border-radius: 50px; color: var(--green); background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.35); }
+
 
     .page-hero { position: relative; text-align: center; padding: 90px 5% 60px; overflow: hidden; }
     .page-hero::before {
@@ -156,7 +171,7 @@
   </nav>
 
   <header class="page-hero">
-    <span class="badge gold"><span class="dot"></span> Coming soon</span>
+    <span class="badge gold"><span class="dot"></span> Available now · 1H free trial</span>
     <h1>PaulyFx <span class="grad-text">Indicators</span></h1>
     <p>Two tools, one goal: fewer and better trades. Precision scalping signals with planned exits, and a momentum detector that shows you when the real move starts.</p>
     <div class="jump">
@@ -175,7 +190,7 @@
           <p class="caption">Illustrative preview. Animated demo, not real market data or trading results.</p>
         </div>
         <div class="info">
-          <div class="meta"><span class="badge"><span class="dot"></span> Coming soon</span><span class="badge">Version 7</span></div>
+          <div class="meta"><span class="badge"><span class="dot"></span> Available now</span><span class="badge">Version 7</span></div>
           <h2>PaulyFx Pro v7</h2>
           <p class="tagline">Precision scalping signals with built-in trade management</p>
           <p>My flagship signal indicator, refined over seven versions. It shows you where to get in, where you're wrong and where to take profit, before you click buy or sell.</p>
@@ -186,14 +201,22 @@
             <li><b>Previous + current signal tracking</b><span>See how the last signal played out next to the live one.</span></li>
           </ul>
           <div class="specs">
-            <div><small>Platforms</small><b>TradingView · The Free Chart</b></div>
+            <div><small>Available on</small><b>The Free Chart</b></div>
             <div><small>Best markets</small><b>US30 · NAS100</b></div>
             <div><small>Best timeframe</small><b>1-minute (scalping)</b></div>
-            <div><small>Price</small><b>Announced at launch</b></div>
+            <div><small>Try before you buy</small><b>1H free trial · 24H refund</b></div>
           </div>
           <div class="actions">
-            <span class="btn btn-disabled" aria-disabled="true">Buy: coming soon</span>
-            <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Get notified on Discord</a>
+            <a href="https://thefreechart.com/chart" target="_blank" rel="noopener noreferrer" class="btn">Start 1H Free Trial →</a>
+            <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Ask in Discord</a>
+          </div>
+          <div class="get-box">
+            <div class="get-head"><b>How to get it</b><span>The Free Chart has no direct links to indicators yet, so search it by name:</span></div>
+            <ol>
+              <li>Open <a href="https://thefreechart.com/chart" target="_blank" rel="noopener noreferrer">thefreechart.com/chart</a> and sign in</li>
+              <li>Open the indicator marketplace and search for <span class="copy-name" data-name="PaulyFx Pro v7"><code>PaulyFx Pro v7</code><button type="button" class="copy-btn">Copy name</button></span></li>
+              <li>Start your <b>1-hour free trial</b>. Not for you? You have <b>24 hours to get a refund</b> after buying</li>
+            </ol>
           </div>
         </div>
       </div>
@@ -215,7 +238,7 @@
           <p class="caption">Illustrative preview. Animated demo, not real market data or trading results.</p>
         </div>
         <div class="info">
-          <div class="meta"><span class="badge gold"><span class="dot"></span> Coming soon</span><span class="badge gold">Version 1.1</span></div>
+          <div class="meta"><span class="badge gold"><span class="dot"></span> Available now</span><span class="badge gold">Version 1.1</span></div>
           <h2>PaulyFx IMD v1.1</h2>
           <p class="tagline">Institutional Momentum Detector</p>
           <p>Big moves start when institutions step in. IMD shows you when price breaks out of accumulation with real momentum behind it, and when a trend is strong enough to join.</p>
@@ -226,14 +249,22 @@
             <li><b>Every timeframe</b><span>From 1-minute scalps to higher timeframe swings.</span></li>
           </ul>
           <div class="specs">
-            <div><small>Platforms</small><b>TradingView · The Free Chart</b></div>
+            <div><small>Available on</small><b>The Free Chart</b></div>
             <div><small>Built for</small><b>US30 · NAS100 · S&amp;P 500 · Gold</b></div>
             <div><small>Best session</small><b>New York open</b></div>
-            <div><small>Price</small><b>Announced at launch</b></div>
+            <div><small>Try before you buy</small><b>1H free trial · 24H refund</b></div>
           </div>
           <div class="actions">
-            <span class="btn btn-disabled" aria-disabled="true">Buy: coming soon</span>
-            <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Get notified on Discord</a>
+            <a href="https://thefreechart.com/chart" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Start 1H Free Trial →</a>
+            <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Ask in Discord</a>
+          </div>
+          <div class="get-box gold">
+            <div class="get-head"><b>How to get it</b><span>The Free Chart has no direct links to indicators yet, so search it by name:</span></div>
+            <ol>
+              <li>Open <a href="https://thefreechart.com/chart" target="_blank" rel="noopener noreferrer">thefreechart.com/chart</a> and sign in</li>
+              <li>Open the indicator marketplace and search for <span class="copy-name" data-name="PaulyFx IMD v1.1"><code>PaulyFx IMD v1.1</code><button type="button" class="copy-btn">Copy name</button></span></li>
+              <li>Start your <b>1-hour free trial</b>. Not for you? You have <b>24 hours to get a refund</b> after buying</li>
+            </ol>
           </div>
         </div>
       </div>
@@ -249,16 +280,17 @@
   <!-- FAQ -->
   <section class="faq" id="faq">
     <h2>Questions</h2>
-    <details><summary>When do the indicators launch?</summary><p>Soon. The launch date and pricing will be announced in the Flow State Traders Discord server first. Join to get notified.</p></details>
-    <details><summary>Which platform do they run on?</summary><p>Both indicators work on TradingView and The Free Chart. Setup instructions for both platforms will come with your purchase.</p></details>
+    <details open><summary>How do I get the indicators?</summary><p>Both are available now on The Free Chart. Open <a href="https://thefreechart.com/chart" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">thefreechart.com/chart</a>, open the indicator marketplace and search for <b>PaulyFx Pro v7</b> or <b>PaulyFx IMD v1.1</b>. The Free Chart doesn't support direct links to indicators yet, so searching by name is the way in.</p></details>
+    <details><summary>Is there a free trial or refund?</summary><p>Yes. Every indicator has a <b>1-hour free trial</b>, so you can test it on a live chart first. If you buy and it's not for you, you can request a refund within <b>24 hours</b> through The Free Chart.</p></details>
+    <details><summary>Which platform do they run on?</summary><p>Both indicators are available now on The Free Chart, where they run right in your browser. A TradingView version is planned for later.</p></details>
     <details><summary>Do I need experience to use them?</summary><p>They're simple to read, but they're tools, not a replacement for a plan. Pair them with the free course, the risk calculator and the 1 Trade a Day Blueprint.</p></details>
     <details><summary>Will they guarantee profits?</summary><p>No. No indicator can. Signals help you find and manage trades, but you are always responsible for your risk. Never trade money you can't afford to lose.</p></details>
   </section>
 
   <div class="cta-band">
     <div class="cta-box">
-      <h2>Be first in line</h2>
-      <p>Indicator launch news, early access and setup walkthroughs go to the Flow State Traders Discord server first.</p>
+      <h2>Questions or need help setting up?</h2>
+      <p>Setup walkthroughs, updates and support for indicator users are in the Flow State Traders Discord server.</p>
       <a href="https://discord.gg/J2W76W5tNP" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Join Free Discord</a>
     </div>
   </div>
@@ -286,5 +318,16 @@
   <script src="assets/site.js"></script>
 
   <script src="assets/showcase.js"></script>
+  <script>
+    // Copy indicator name so people can paste it into The Free Chart search
+    document.querySelectorAll('.copy-name').forEach(function (el) {
+      var btn = el.querySelector('.copy-btn'), name = el.getAttribute('data-name');
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = 'Copied ✓'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy name'; btn.classList.remove('done'); }, 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(name).then(done, function () { prompt('Copy this name:', name); });
+        else prompt('Copy this name:', name);
+      });
+    });
+  </script>
 </body>
 </html>
